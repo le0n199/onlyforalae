@@ -1,0 +1,295 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>For Alae</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="A small romantic surprise website written in English for a girlfriend named Alae. A warm wine, blush pink and cream page with soft rose tones, seven tappable cards that each reveal a sweet message, a few wishes for the year ahead, and a hidden love letter at the end. Works like a digital love note or greeting card.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Layout: one soft, centered column on a warm wine ground. Blush and rose carry the romance, cream holds the letter. No icons or patterns, only type and color. */
+:root {
+  --wine: #2b0f1d;
+  --wine-2: #4a1a2e;
+  --rose: #e98a9c;
+  --blush: #f7d9de;
+  --cream: #fcf2ec;
+  --muted: #d9b5bd;
+  --ink: #4a1f2c;
+  --display: "Cormorant Garamond", "Iowan Old Style", Georgia, serif;
+  --body: "Jost", "Segoe UI", system-ui, sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--wine);
+  color: var(--cream);
+  font-family: var(--body);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  padding-block: 0;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.glow {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(70% 45% at 50% 0%, rgba(233,138,156,0.28), transparent 70%),
+    radial-gradient(60% 40% at 100% 100%, rgba(247,217,222,0.10), transparent 70%);
+}
+main { position: relative; z-index: 1; max-width: 42rem; margin: 0 auto; }
+section { padding-block: 3.5rem; }
+
+.hero { text-align: center; padding-block: 5rem 3.5rem; }
+.eyebrow {
+  font-size: 0.8125rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--rose);
+  margin: 0 0 0.75rem;
+}
+h1 {
+  font-family: var(--display);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(5rem, 24vw, 10rem);
+  line-height: 0.95;
+  margin: 0 0 1.25rem;
+  color: var(--blush);
+}
+.hero p.lead { font-size: 1.25rem; color: var(--muted); margin: 0 auto 2rem; max-width: 24rem; }
+
+h2 {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: clamp(2rem, 7vw, 2.75rem);
+  line-height: 1.1;
+  margin: 0 0 0.75rem;
+  color: var(--blush);
+  text-wrap: balance;
+}
+.intro { color: var(--muted); max-width: 32rem; margin: 0 0 2rem; }
+
+.btn {
+  font: inherit;
+  font-weight: 500;
+  color: var(--wine);
+  background: var(--rose);
+  border: 0;
+  border-radius: 999px;
+  padding: 0.85rem 1.9rem;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+.btn:hover { background: #f2a3b2; transform: translateY(-1px); }
+:focus-visible { outline: 2px solid var(--blush); outline-offset: 3px; }
+
+/* Word chips */
+.chips { display: flex; flex-wrap: wrap; gap: 0.7rem; margin: 0 0 1.75rem; }
+.chip {
+  font: inherit;
+  font-family: var(--display);
+  font-size: 1.3rem;
+  font-style: italic;
+  color: var(--blush);
+  background: rgba(247,217,222,0.06);
+  border: 1px solid rgba(233,138,156,0.5);
+  border-radius: 999px;
+  padding: 0.35rem 1.2rem;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+.chip:hover { border-color: var(--rose); background: rgba(233,138,156,0.16); }
+.chip.seen { border-color: var(--rose); }
+.chip[aria-pressed="true"] { background: var(--rose); color: var(--wine); border-color: var(--rose); }
+
+.panel {
+  border-left: 2px solid var(--rose);
+  padding: 0.25rem 0 0.25rem 1.25rem;
+  min-height: 8rem;
+}
+.panel p.msg {
+  font-family: var(--display);
+  font-size: clamp(1.55rem, 5.6vw, 2.05rem);
+  line-height: 1.3;
+  margin: 0 0 0.75rem;
+}
+.count { font-size: 0.875rem; color: var(--muted); letter-spacing: 0.04em; margin: 0; }
+
+/* Wishes */
+.wishes { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.1rem; }
+.wishes li {
+  font-family: var(--display);
+  font-size: 1.5rem;
+  line-height: 1.35;
+  padding-left: 1.25rem;
+  border-left: 1px solid rgba(233,138,156,0.6);
+}
+
+/* Letter */
+.letter {
+  margin-top: 1.75rem;
+  background: var(--cream);
+  color: var(--ink);
+  border-radius: 10px;
+  padding: clamp(1.5rem, 6vw, 2.75rem);
+  box-shadow: 0 18px 50px rgba(0,0,0,0.45);
+}
+.letter p {
+  font-family: var(--display);
+  font-size: clamp(1.35rem, 4.8vw, 1.7rem);
+  line-height: 1.5;
+  margin: 0 0 1.1rem;
+}
+.letter .sign { font-style: italic; font-weight: 600; margin: 1.5rem 0 0; }
+
+footer { position: relative; z-index: 1; text-align: center; color: var(--muted); font-size: 0.875rem; padding-block: 2rem 3rem; }
+
+/* Petals */
+.petal {
+  position: fixed;
+  width: 11px;
+  height: 14px;
+  border-radius: 80% 0 80% 0;
+  pointer-events: none;
+  z-index: 20;
+  animation: drift 1.8s ease-out forwards;
+}
+@keyframes drift {
+  from { transform: translate(0, 0) rotate(0deg); opacity: 1; }
+  to { transform: translate(var(--dx), var(--dy)) rotate(var(--rot)); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+  .btn:hover { transform: none; }
+}
+</style>
+
+<div class="glow" aria-hidden="true"></div>
+
+<main>
+  <section class="hero" id="top">
+    <p class="eyebrow">A little surprise</p>
+    <h1>Alae</h1>
+    <p class="lead">I made this page just for you. Take your time with it.</p>
+    <a class="btn" href="#words">Begin</a>
+  </section>
+
+  <section id="words">
+    <h2>Seven little things</h2>
+    <p class="intro">Tap a word to read what it holds. Each one is something I want you to know.</p>
+    <div class="chips" id="chips" role="group" aria-label="Seven words to open"></div>
+    <div class="panel" aria-live="polite">
+      <p class="msg" id="msg">Choose any word to begin.</p>
+      <p class="count" id="count">0 of 7 opened</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>For the year ahead</h2>
+    <p class="intro">Three wishes I am sending your way.</p>
+    <ul class="wishes">
+      <li>Calm mornings and good coffee, or tea, whichever you reach for first.</li>
+      <li>Good news that arrives exactly when you need it.</li>
+      <li>Every goal you have set for yourself, coming within reach.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>One more thing</h2>
+    <p class="intro">I saved the most important part for last.</p>
+    <button class="btn" id="open" type="button" aria-expanded="false" aria-controls="letter">Open the letter</button>
+    <div class="letter" id="letter" hidden>
+      <p>Alae,</p>
+      <p>Since the day I met you, even if it was only yesterday, you have made my days.</p>
+      <p>I love you, and I am so lucky to have you making my days better.</p>
+      <p class="sign">I love you<br>Zeyad</p>
+    </div>
+  </section>
+</main>
+
+<footer>Made with love, only for Alae.</footer>
+
+<script>
+(function () {
+  var items = [
+    { word: "Your smile", text: "Your smile is the best part of my day, every single time." },
+    { word: "Your laugh", text: "Your laugh is my favorite sound in the world." },
+    { word: "Your kindness", text: "You are kind in ways you never announce, and I notice every one of them." },
+    { word: "Your voice", text: "Talking to you feels like coming home." },
+    { word: "Your heart", text: "You make me want to become a better person." },
+    { word: "Your presence", text: "With you, even the quiet moments feel full." },
+    { word: "Your days", text: "You make ordinary days feel like something worth remembering." }
+  ];
+  var wrap = document.getElementById("chips");
+  var msg = document.getElementById("msg");
+  var count = document.getElementById("count");
+  var seen = {};
+  var chips = [];
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function petals(el) {
+    if (reduce) return;
+    var r = el.getBoundingClientRect();
+    var cx = r.left + r.width / 2;
+    var cy = r.top + r.height / 2;
+    var colors = ["#e98a9c", "#f7d9de", "#f2a3b2"];
+    for (var i = 0; i < 26; i++) {
+      var s = document.createElement("span");
+      s.className = "petal";
+      var angle = Math.random() * Math.PI * 2;
+      var dist = 70 + Math.random() * 130;
+      s.style.left = cx + "px";
+      s.style.top = cy + "px";
+      s.style.background = colors[i % colors.length];
+      s.style.setProperty("--dx", Math.cos(angle) * dist + "px");
+      s.style.setProperty("--dy", Math.sin(angle) * dist + 60 + "px");
+      s.style.setProperty("--rot", (Math.random() * 360 - 180) + "deg");
+      s.addEventListener("animationend", function (e) { e.target.remove(); });
+      document.body.appendChild(s);
+    }
+  }
+
+  items.forEach(function (item, i) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "chip";
+    b.id = "chip-" + i;
+    b.setAttribute("aria-pressed", "false");
+    b.textContent = item.word;
+    b.addEventListener("click", function () {
+      chips.forEach(function (x) { x.setAttribute("aria-pressed", "false"); });
+      b.setAttribute("aria-pressed", "true");
+      b.classList.add("seen");
+      seen[i] = true;
+      msg.textContent = item.text;
+      var n = Object.keys(seen).length;
+      count.textContent = n === 7
+        ? "All 7 opened. One more thing is waiting below."
+        : n + " of 7 opened";
+      if (n === 7) petals(b);
+    });
+    chips.push(b);
+    wrap.appendChild(b);
+  });
+
+  var openBtn = document.getElementById("open");
+  var letter = document.getElementById("letter");
+  openBtn.addEventListener("click", function () {
+    var show = letter.hidden;
+    letter.hidden = !show;
+    openBtn.setAttribute("aria-expanded", show ? "true" : "false");
+    openBtn.textContent = show ? "Close the letter" : "Open the letter";
+    if (show) {
+      petals(openBtn);
+      try { letter.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "nearest" }); } catch (e) {}
+    }
+  });
+})();
+</script>
+
+</body></html>
